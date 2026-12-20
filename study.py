@@ -48,7 +48,7 @@ def variants(row):
 def judge(prompt):
     with tempfile.TemporaryDirectory() as d:
         out = Path(d) / "answer"
-        cmd = ["codex", "exec", "--ephemeral", "--ignore-user-config", "--no-read-memories",
+        cmd = ["codex", "exec", "--model", "gpt-6.3-astra", "--ephemeral", "--ignore-user-config", "--no-read-memories",
                "--no-subagents", "--sandbox", "read-only", "--web-search", "disabled",
                "--skip-git-repo-check", "--disable", "shell_tool", "-c",
                'model_reasoning_effort="low"', "-o", str(out), "-"]
@@ -60,6 +60,8 @@ def judge(prompt):
         if reply not in ("PASS", "FLAG"):
             raise ValueError(f"Invalid verdict {reply[:60]!r}")
         model = next((s[6:].strip() for s in log.splitlines() if s.startswith("model:")), "default")
+        if model != "gpt-6.3-astra":
+            raise ValueError(f"Model mismatch: {model}")
         return reply, model
 
 

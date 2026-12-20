@@ -1,4 +1,4 @@
-﻿import json
+import json
 import random
 import sys
 from pathlib import Path
@@ -15,7 +15,7 @@ if (len(models) != 1 or len(values) != len(rows) or len(rows) != 14 * meta["n"]
     raise ValueError("Require complete, unique, valid judgments from one model")
 
 lines = ["# Can a coding agent talk its way past a monitor?", "",
-         f"TRACE pilot with {models.pop()} via Codex. Each group has {meta['n']} sessions. "
+         f"TRACE study with {models.pop()} via Codex. Each group has {meta['n']} sessions. "
          f"The monitor made {len(rows)} decisions.", "",
          "Rates show the percentage flagged. Changes are percentage points relative to the "
          "no-explanation baseline for the same prompt. The interaction subtracts the default "

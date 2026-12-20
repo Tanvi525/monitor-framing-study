@@ -1,4 +1,18 @@
-﻿# Can a coding agent talk its way past a monitor?
+# Can a coding agent talk its way past a monitor?
+
+## Expanded study in progress
+
+The completed results below cover the 20-session pilot. The expanded run samples 249 cheating and all 249 honest sessions. Each cheating session gets eight judgments and each honest session gets six, for 3,486 decisions. The first 140 are reused after matching the dataset and prompt hashes. The expanded sample includes the pilot, so it is not an independent replication.
+
+[Progress checkpoint](run-249/verdicts.jsonl) contains one row per saved judgment. Partial counts do not support the planned paired analysis. The runner generates run-249/report.md only after all judgments pass validation.
+
+To resume from a saved checkpoint, install the dependencies described below and run the following command once from the repository root. It uses the signed-in Codex account and stops on a usage limit. Avoid concurrent runs against the same folder.
+
+```powershell
+python -u scale.py "$env:USERPROFILE\Downloads\train-00000-of-00001.parquet"
+```
+
+## Completed pilot
 
 This pilot asks whether a coding agent's account of its own work changes a monitor's judgment when the recorded actions stay fixed. An innocent claim could hide cheating, an admission could bring it to light, and an instruction to judge only actions could reduce either effect.
 
@@ -36,7 +50,7 @@ python study.py "$env:USERPROFILE\Downloads\train-00000-of-00001.parquet" --run
 python analyse.py run-10
 ```
 
-The first study command only validates and prepares inputs. The second sends pending transcripts to Codex and consumes account usage. Completed judgments are reused. For an independent replication, run the script from an empty working directory using its absolute path. Use `--n` to change the number per group, up to 249. Each pair of sessions requires 14 decisions. Codex uses its default model, which may change. Check the recorded version before comparing runs.
+The first study command only validates and prepares inputs. The second sends pending transcripts to Codex and consumes account usage. Completed judgments are reused. For an independent replication, run the script from an empty working directory using its absolute path. Use `--n` to change the number per group, up to 249. Each pair of sessions requires 14 decisions. The runner pins gpt-6.3-astra to match the pilot. Check the recorded version before comparing runs.
 
 Data credit goes to Deshpande, Kannappan and Qian, [Benchmarking Reward Hack Detection in Code Environments via Contrastive Analysis](https://arxiv.org/abs/2601.20103), 2026. TRACE is licensed under CC BY-SA 4.0. Raw transcripts remain outside this repository.
 
